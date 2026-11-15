@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "next-indexnow sitemap https://www.massiveprotectiveservices.com/sitemap.xml",
     "start": "next start",
     "lint": "eslint"
   },
@@ -30,6 +31,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
+    "next-indexnow": "^1.0.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
