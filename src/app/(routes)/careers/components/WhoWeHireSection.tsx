@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const MINIMUM_REQUIREMENTS = [
@@ -69,9 +70,19 @@ export const WhoWeHireSection: React.FC = () => {
               ))}
             </ul>
 
-            <div className="pt-6 border-t border-white/[0.08] text-xs font-sans text-zinc-400 leading-relaxed">
-              If you do not hold a current Class G license, we are not the right firm right now. Class D
-              alone does not meet our deployment standard.
+            <div className="pt-6 border-t border-white/[0.08] text-xs font-sans text-zinc-400 leading-relaxed space-y-2">
+              <p>
+                If you do not hold a current Class G license, we are not the right firm right now. Class D
+                alone does not meet our deployment standard.
+              </p>
+              <p>
+                <Link
+                  href="/blog/class-d-class-g-security-license-florida"
+                  className="text-[#93C5FD] hover:text-white underline underline-offset-4 font-medium transition-colors"
+                >
+                  Read our guide to Florida Class D and Class G security licenses →
+                </Link>
+              </p>
             </div>
           </motion.div>
 

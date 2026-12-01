@@ -1,12 +1,18 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Minus, Plus } from 'lucide-react';
 
 interface FAQItem {
   question: string;
   answer: string;
+  link?: {
+    prefix: string;
+    label: string;
+    href: string;
+  };
 }
 
 const FAQS: FAQItem[] = [
@@ -19,6 +25,11 @@ const FAQS: FAQItem[] = [
     question: 'Can you provide security for a termination meeting?',
     answer:
       'Yes. This is one of our most requested services. We work directly with HR and legal teams to plan and staff the security presence before, during, and after a sensitive separation.',
+    link: {
+      prefix: 'Read our guide on ',
+      label: 'how to plan a high-risk termination',
+      href: '/blog/employee-termination-security-florida',
+    },
   },
   {
     question: 'Do you work alongside HR and legal teams?',
@@ -113,6 +124,19 @@ export const CorporateFAQSection: React.FC = () => {
                     >
                       <p className="pt-4 sm:pt-5 text-sm sm:text-base text-zinc-300 font-sans font-light leading-relaxed max-w-4xl">
                         {faq.answer}
+                        {faq.link && (
+                          <>
+                            {' '}
+                            {faq.link.prefix}
+                            <Link
+                              href={faq.link.href}
+                              className="text-[#93C5FD] hover:text-white underline underline-offset-4 font-medium transition-colors"
+                            >
+                              {faq.link.label}
+                            </Link>
+                            .
+                          </>
+                        )}
                       </p>
                     </motion.div>
                   )}

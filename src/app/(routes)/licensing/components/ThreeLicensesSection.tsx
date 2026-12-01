@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ShieldCheck, Crosshair, Award, ArrowRight } from 'lucide-react';
 
@@ -158,6 +159,19 @@ export const ThreeLicensesSection: React.FC = () => {
             );
           })}
         </motion.div>
+
+        <div className="pt-2 text-center">
+          <p className="text-xs sm:text-sm text-zinc-400 font-sans">
+            Want a full side-by-side breakdown? Read our guide on{' '}
+            <Link
+              href="/blog/class-d-class-g-security-license-florida"
+              className="text-[#93C5FD] hover:text-white underline underline-offset-4 font-medium transition-colors"
+            >
+              what Class D and Class G mean
+            </Link>
+            .
+          </p>
+        </div>
       </div>
     </section>
   );
